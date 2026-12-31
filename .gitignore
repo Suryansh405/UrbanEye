@@ -1,0 +1,43 @@
+# Java and Spring Boot
+target/
+*.class
+*.log
+HELP.md
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# React and Node
+node_modules/
+dist/
+build/
+.vite/
+
+# .NET and Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# VS Code
+.vscode/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+appsettings.Local.json
+*.pfx
+*.pem
+
+# Uploaded files
+uploads/
+
+# Operating system
+.DS_Store
+Thumbs.db
