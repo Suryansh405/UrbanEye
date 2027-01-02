@@ -52,5 +52,20 @@ public interface ComplaintRepository
             @Param("complaintId") Long complaintId,
             @Param("userId") Long userId);
     
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+        SELECT c FROM Complaint c
+        WHERE c.id = :complaintId
+        AND c.employeeId = :employeeId
+        AND c.withdrawn = false
+        AND c.hidden = false
+        """)
+    Optional<Complaint> findAssignedComplaintForUpdate(
+            @Param("complaintId") Long complaintId,
+            @Param("employeeId") Long employeeId);
+    List<Complaint>
+    findByEmployeeIdAndWithdrawnFalseAndHiddenFalseOrderByCreatedAtDesc(
+            Long employeeId);
+    
     
 }
