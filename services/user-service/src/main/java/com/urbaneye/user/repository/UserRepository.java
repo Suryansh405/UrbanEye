@@ -8,6 +8,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.urbaneye.user.entities.User;
 import com.urbaneye.user.enums.Role;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+
 public interface UserRepository extends JpaRepository<User, Long> {
 
     Optional<User> findByEmailIgnoreCase(String email);
@@ -19,4 +23,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
     List<User> findByRole(Role role);
 
     long countByRole(Role role);
+    
+    Page<User> findByRole(Role role, Pageable pageable);
+
+    Optional<User> findByIdAndRole(Long id, Role role);
 }
