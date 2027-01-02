@@ -67,6 +67,11 @@ public class Complaint extends BaseEntity {
 
     @Column(name = "resolved_at")
     private LocalDateTime resolvedAt;
+    @Column(name = "hidden", nullable = false)
+    private boolean hidden = false;
+
+    @Column(name = "withdrawn", nullable = false)
+    private boolean withdrawn = false;
 
     @Column(name = "previous_complaint_id")
     private Long previousComplaintId;
