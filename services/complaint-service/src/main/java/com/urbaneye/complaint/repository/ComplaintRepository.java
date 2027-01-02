@@ -66,6 +66,15 @@ public interface ComplaintRepository
     List<Complaint>
     findByEmployeeIdAndWithdrawnFalseAndHiddenFalseOrderByCreatedAtDesc(
             Long employeeId);
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+        SELECT c FROM Complaint c
+        WHERE c.id = :complaintId
+        AND c.hidden = false
+        AND c.withdrawn = false
+        """)
+    Optional<Complaint> findVisibleComplaintForUpdate(
+            @Param("complaintId") Long complaintId);
     
     
 }
