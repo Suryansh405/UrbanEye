@@ -19,4 +19,8 @@ public interface RegionRepository
 
     List<Region> findByMunicipalCorporationAndActiveTrue(
             MunicipalCorporation municipalCorporation);
+    
+    boolean existsByNameIgnoreCaseAndIdNot(
+            String name,
+            Long id);
 }

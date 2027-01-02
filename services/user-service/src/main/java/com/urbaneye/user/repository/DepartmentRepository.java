@@ -15,4 +15,8 @@ public interface DepartmentRepository
     List<Department> findByActiveTrueOrderByNameAsc();
 
     Optional<Department> findByIdAndActiveTrue(Long id);
+    
+    boolean existsByNameIgnoreCaseAndIdNot(
+            String name,
+            Long id);
 }
