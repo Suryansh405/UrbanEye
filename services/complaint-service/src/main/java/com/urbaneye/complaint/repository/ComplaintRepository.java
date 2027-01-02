@@ -22,6 +22,15 @@ import jakarta.persistence.LockModeType;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+
+
+
+
+
+
+
+
+
 public interface ComplaintRepository
         extends JpaRepository<Complaint, Long> {
 
@@ -130,6 +139,16 @@ public interface ComplaintRepository
     	        List<ComplaintStatus> allowedStatuses,
     	        @Param("mostUpvoted") boolean mostUpvoted,
     	        Pageable pageable);
+    	
+    	@Lock(LockModeType.PESSIMISTIC_WRITE)
+    	@Query("""
+    	        SELECT c FROM Complaint c
+    	        WHERE c.id = :complaintId
+    	        AND c.hidden = false
+    	        AND c.withdrawn = false
+    	        """)
+    	Optional<Complaint> findReportableComplaintForUpdate(
+    	        @Param("complaintId") Long complaintId);
     
     
 }
